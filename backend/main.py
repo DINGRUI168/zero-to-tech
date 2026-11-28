@@ -1,11 +1,29 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # 把前端地址写进去，这里就说明我们允许前端访问后端了，认可这个源了（这个中间件是放在前端和后端中间的，但是要写在后端里面）
+                                              # 这里目前只说了允许谁来访问，但是没有说能够用什么方法来访问，比如post方法就会被cors预检拦截
+    allow_methods=["GET", "POST"],
+)   # CORS 主要保护的是：你在一个网站上的私有数据，不会被另一个网站的 JavaScript 随意读取。
+
 profile = {
-    "heroTitle": "关于我",
+    "heroTitle": "关于我(来自后端)",
     "heroSubtitle": "项目，创意，灵感，心得，我的作品",
+    "featuredWork": {
+        "kicker": "作品",
+        "title": "文字实验室",
+        "copy": "拼音和情绪，挖掘中文里的细节",
+        "linkLabel": "打开作品",
+    },
+    "identity": {
+        "motto": "已识乾坤大，尤怜草木青",
+        "learning": "零到全栈",
+  },
 }
 
 class AnalyzeRequest(BaseModel):
