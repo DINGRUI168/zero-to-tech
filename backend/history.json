@@ -40,5 +40,12 @@
     "label": "中性",
     "pinyin": "kě yǐ kě yǐ",
     "created_at": "2026-12-08T03:50:50+00:00"
+  },
+  {
+    "text": "生活没有标准答案",
+    "score": 0.92,
+    "label": "偏积极",
+    "pinyin": "shēng huó méi yǒu biāo zhǔn dá àn",
+    "created_at": "2026-12-11T06:30:42+00:00"
   }
 ]
