@@ -3,8 +3,10 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from pypinyin import lazy_pinyin, Style
 from snownlp import SnowNLP
-from storage import get_history,save_record
+from storage import get_history,save_record,init_db
 from datetime import datetime, timezone
+
+init_db()  # 初始化数据库（如果不存在就创建）
 
 app = FastAPI()
 
