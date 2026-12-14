@@ -6,6 +6,12 @@ from pypinyin import lazy_pinyin, Style
 from snownlp import SnowNLP
 from storage import get_history,save_record,init_db
 from datetime import datetime, timezone
+import os
+from dotenv import load_dotenv
+
+load_dotenv()                        # ← 读同目录下的 .env
+
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS").split(",")
 
 init_db()  # 初始化数据库（如果不存在就创建）
 
@@ -13,7 +19,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # 把前端地址写进去，这里就说明我们允许前端访问后端了，认可这个源了（这个中间件是放在前端和后端中间的，但是要写在后端里面）
+    allow_origins=ALLOWED_ORIGINS,  # 把前端地址写进去，这里就说明我们允许前端访问后端了，认可这个源了（这个中间件是放在前端和后端中间的，但是要写在后端里面）
                                               # 这里目前只说了允许谁来访问，但是没有说能够用什么方法来访问，比如post方法就会被cors预检拦截
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
